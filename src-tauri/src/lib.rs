@@ -128,6 +128,12 @@ mod commands {
             .item(&exit_item)
             .build()?;
 
+        // Edit menu: native copy/select-all so Cmd+C and Cmd+A work in the webview
+        let edit_menu = tauri::menu::SubmenuBuilder::new(app, "Edit")
+            .copy()
+            .select_all()
+            .build()?;
+
         // View menu
         let zoom_in_item = tauri::menu::MenuItemBuilder::new("Zoom In")
             .id("view_zoom_in")
@@ -173,6 +179,7 @@ mod commands {
         let menu = tauri::menu::MenuBuilder::new(app)
             .item(&app_menu)
             .item(&file_menu)
+            .item(&edit_menu)
             .item(&view_menu)
             .item(&window_menu)
             .build()?;
